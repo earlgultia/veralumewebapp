@@ -812,3 +812,12 @@ blockquote { font-size:clamp(27px,3.2vw,38px); }
   .download-inner { padding-top:84px; }
 }
 @media(prefers-reduced-motion:reduce) { .release-item:hover,.header-cta:hover { transform:none; } }
+
+/* Keep the full portrait preview inside the hero at every breakpoint. */
+.hero { height:auto; }
+.hero-art { height:auto; min-height:0; max-height:none; padding:24px 0; }
+.hero-screen { display:block; width:auto; height:auto; max-width:100%; max-height:min(62svh,590px); object-fit:contain; }
+@media(max-width:620px) {
+  .hero-art { height:auto; min-height:0; max-height:none; padding:18px 0 24px; }
+  .hero-screen { width:auto; max-width:100%; max-height:min(70svh,650px); }
+}
