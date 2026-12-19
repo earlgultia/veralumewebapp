@@ -852,3 +852,14 @@ blockquote { font-size:clamp(27px,3.2vw,38px); }
 .hero-copy .ios-install-button { min-height:40px;background:#57432e;color:#fffdf8; }
 .hero-copy .ios-install-button:hover { background:#765b3d; }
 @media(max-width:850px) { .hero { height:auto;min-height:0; } .hero-copy .ios-install { max-width:100%; } }
+
+/* Native, keyboard-accessible dropdown for the iOS install guide. */
+.hero-copy details.ios-install { padding:0;overflow:hidden; }
+.ios-install-heading { min-height:66px;padding:12px 15px;display:flex;cursor:pointer;list-style:none; }
+.ios-install-heading::-webkit-details-marker { display:none; }
+.ios-install-title { min-width:0;display:grid;gap:4px; }
+.ios-install-title strong { color:#302b24;font:700 13px/1.3 var(--display); }
+.ios-install-title small { color:#706b61;font-size:10px;line-height:1.4; }
+.ios-install-chevron { margin-left:auto;color:#98683e;font-size:19px;transition:transform .2s ease; }
+.ios-install[open] .ios-install-chevron { transform:rotate(180deg); }
+.ios-install-steps { margin:0 16px 14px !important;padding-top:13px !important;border-top:1px solid rgba(87,67,46,.1); }
