@@ -879,3 +879,15 @@ blockquote { font-size:clamp(27px,3.2vw,38px); }
 /* Keep the iOS destination action compact inside the install dropdown. */
 .hero-copy .ios-install-button { width:fit-content;min-height:36px;padding:0 13px;display:inline-flex;justify-content:center;gap:12px;border-radius:999px;font-size:10px; }
 .hero-copy .ios-install-button span { font-size:14px; }
+
+/* Refined iOS destination button */
+.hero-copy .ios-install-button { width:100%;min-height:64px;margin-top:3px;padding:9px 12px;display:grid;grid-template-columns:38px minmax(0,1fr) 30px;align-items:center;justify-content:initial;gap:11px;border:1px solid rgba(87,67,46,.12);border-radius:15px;background:linear-gradient(135deg,#604a32,#493722);color:#fffdf8;text-decoration:none;box-shadow:0 7px 16px rgba(73,58,38,.12);transition:transform .2s ease,box-shadow .2s ease,background .2s ease; }
+.hero-copy .ios-install-button:hover { transform:translateY(-2px);background:linear-gradient(135deg,#765b3d,#57432e);box-shadow:0 11px 22px rgba(73,58,38,.18); }
+.ios-button-icon { width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(240,210,147,.28);border-radius:11px;background:rgba(240,210,147,.12);color:#f0d293;font-size:16px; }
+.ios-button-copy { min-width:0;display:grid;gap:3px;text-align:left; }
+.ios-button-copy strong { color:#fffdf8;font:700 11px/1.35 var(--display); }
+.ios-button-copy small { color:#e0d2bd;font-size:9px;line-height:1.35; }
+.ios-button-arrow { width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#e7c98e;color:#332b20;font-size:16px;transition:transform .2s ease; }
+.hero-copy .ios-install-button:hover .ios-button-arrow { transform:translateX(2px); }
+.hero-copy .ios-install-button:focus-visible { outline:3px solid #a96e43;outline-offset:3px; }
+@media(max-width:620px) { .hero-copy .ios-install-button { min-height:60px;grid-template-columns:34px minmax(0,1fr) 28px;gap:9px;padding:8px 10px; }.ios-button-icon { width:33px;height:33px; }.ios-button-copy strong { font-size:10px; } }
