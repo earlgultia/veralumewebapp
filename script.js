@@ -135,6 +135,7 @@ const statsHeaders = {
 };
 const visitorCount = document.querySelector("#visitor-count");
 const downloadCount = document.querySelector("#download-count");
+const iosDownloadCount = document.querySelector("#ios-download-count");
 
 async function getSiteCounts() {
   const response = await fetch(`${statsConfig.url}/rest/v1/site_counters?select=name,value`, {
@@ -143,7 +144,7 @@ async function getSiteCounts() {
   if (!response.ok) throw new Error("Could not load site counters");
   const counts = await response.json();
   for (const row of counts) {
-    const target = row.name === "visitors" ? visitorCount : row.name === "downloads" ? downloadCount : null;
+    const target = row.name === "visitors" ? visitorCount : row.name === "downloads" ? downloadCount : row.name === "ios_downloads" ? iosDownloadCount : null;
     if (target) target.textContent = Number(row.value).toLocaleString();
   }
 }
@@ -173,6 +174,12 @@ try {
 document.querySelectorAll("[data-apk-download]").forEach((button) => {
   button.addEventListener("click", () => {
     incrementSiteCounter("downloads").then(getSiteCounts).catch(() => {});
+  });
+});
+
+document.querySelectorAll("[data-ios-download]").forEach((button) => {
+  button.addEventListener("click", () => {
+    incrementSiteCounter("ios_downloads").then(getSiteCounts).catch(() => {});
   });
 });
 

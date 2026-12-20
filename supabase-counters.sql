@@ -1,11 +1,16 @@
 -- Run once in Supabase Dashboard > SQL Editor to enable the website counters.
 create table if not exists public.site_counters (
-  name text primary key check (name in ('visitors', 'downloads')),
+  name text primary key check (name in ('visitors', 'downloads', 'ios_downloads')),
   value bigint not null default 0 check (value >= 0)
 );
 
+-- Expand an existing counter table as well as supporting fresh installs.
+alter table public.site_counters drop constraint if exists site_counters_name_check;
+alter table public.site_counters add constraint site_counters_name_check
+  check (name in ('visitors', 'downloads', 'ios_downloads'));
+
 insert into public.site_counters (name, value)
-values ('visitors', 0), ('downloads', 0)
+values ('visitors', 0), ('downloads', 0), ('ios_downloads', 0)
 on conflict (name) do nothing;
 
 alter table public.site_counters enable row level security;
@@ -26,7 +31,7 @@ as $$
 declare
   updated_value bigint;
 begin
-  if counter_name not in ('visitors', 'downloads') then
+  if counter_name not in ('visitors', 'downloads', 'ios_downloads') then
     raise exception 'Invalid counter name';
   end if;
 
